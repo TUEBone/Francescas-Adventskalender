@@ -80,7 +80,17 @@ body:not(.inside) #forest{object-fit:contain!important;border-radius:0}
   to { opacity:1; transform:scaleX(1); }
 }
 @media(prefers-reduced-motion:reduce) { #scene .fx { display:none; } }
-.calendar-test{position:fixed;top:max(9px,env(safe-area-inset-top));left:max(9px,env(safe-area-inset-left));z-index:8;display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #ffffff65;border-radius:18px;background:#101b24e8;color:#fff4e2;line-height:1}.calendar-test input{margin:0;width:18px;height:18px}.inside .calendar-test{display:none}</style><main><header><b>✦ Adventsatelier</b><small>WINTER 2026</small><select id="world" aria-label="Kalender wählen"></select></header><article><small id="tag"></small><h1 id="title"></h1><p id="intro"></p><div id="frame"><div id="stage"><div id="scene"><canvas id="art" width="800" height="360" aria-label="Illustrierte Winterwelt"></canvas><img id="forest" src="waldlichtung-breit.svg" alt="Weihnachtliche Waldlichtung mit 24 nummerierten Christbaumkugeln und Waldtieren"><div class="fx" aria-hidden="true"><div class="aurora"></div><div class="meteor"></div></div></div><div class="grid" id="days"></div></div></div><button id="back">Zurück zum Kalender</button><div id="panel" tabindex="-1"></div><div id="actions"></div><p id="msg" role="status"></p></article><div class="row"><h2>Dezember</h2></div><footer><button id="music">♫ Musik einschalten</button> <span id="saved"></span></footer><label class="calendar-test"><input type="checkbox" id="test"> Testmodus</label></main><script>
+.calendar-test{position:fixed;top:max(9px,env(safe-area-inset-top));left:max(9px,env(safe-area-inset-left));z-index:8;display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #ffffff65;border-radius:18px;background:#101b24e8;color:#fff4e2;line-height:1}.calendar-test input{margin:0;width:18px;height:18px}.inside .calendar-test{display:none}
+#daily-saying[hidden], #daily-bvb[hidden] { display:none }
+#daily-saying, #daily-bvb { max-width:480px; margin:16px 0; padding:14px 17px; border:1px solid #ffffff38; border-radius:12px; }
+#daily-saying h2, #daily-bvb h3 { margin:0 0 8px; font-size:1rem }
+#daily-saying p { white-space:pre-line; margin:8px 0 0; }
+#daily-saying cite { display:block; margin-top:8px; font-size:.85rem; }
+#daily-saying img { display:block; width:auto; max-width:100%; max-height:380px; margin:10px auto 0; border-radius:8px; }
+#daily-bvb summary { cursor:pointer; font-weight:700; min-height:32px; }
+#daily-bvb h3 { margin-top:8px }
+#daily-bvb a { color:inherit; }
+</style><main><header><b>✦ Adventsatelier</b><small>WINTER 2026</small><select id="world" aria-label="Kalender wählen"></select></header><article><small id="tag"></small><h1 id="title"></h1><p id="intro"></p><div id="frame"><div id="stage"><div id="scene"><canvas id="art" width="800" height="360" aria-label="Illustrierte Winterwelt"></canvas><img id="forest" src="waldlichtung-breit.svg" alt="Weihnachtliche Waldlichtung mit 24 nummerierten Christbaumkugeln und Waldtieren"><div class="fx" aria-hidden="true"><div class="aurora"></div><div class="meteor"></div></div></div><div class="grid" id="days"></div></div></div><button id="back">Zurück zum Kalender</button><div id="panel" tabindex="-1"></div><div id="actions"></div><p id="msg" role="status"></p><aside id="daily-saying" aria-labelledby="daily-saying-title" hidden><h2 id="daily-saying-title">Tagesspruch</h2></aside></article><div class="row"><h2>Dezember</h2></div><footer><button id="music">♫ Musik einschalten</button> <span id="saved"></span></footer><label class="calendar-test"><input type="checkbox" id="test"> Testmodus</label></main><script src="./tagesspruch.js"></script><script>
 const worlds=[
 null,
 null,
@@ -123,7 +133,7 @@ async function openDoor(number=1){
  await $('stage').animate(zoomFrames(button),{duration:2000,easing:'ease-in-out'}).finished;
  lid.cancel();button.classList.remove('revealing');
  }
- document.body.classList.add('inside');clear();panel(number+'. Dezember','');$('panel').focus();
+ document.body.classList.add('inside');clear();panel(number+'. Dezember','');showDailySaying(number);$('panel').focus();
  }finally{opening=false}
 }
 $('back').onclick=async()=>{if(opening)return;opening=true;try{home();const b=dayGrid.children[day-1];if(motion())await $('stage').animate(zoomFrames(b).reverse(),{duration:2000,easing:'ease-in-out'}).finished;b.focus({preventScroll:true})}finally{opening=false}};
@@ -133,7 +143,7 @@ function grid(){dayGrid.replaceChildren();[[428,376,49],[517,804,35],[595,273,24
  b.style.cssText='left:'+x/934*100+'%;top:'+y/1684*100+'%;--w:'+size/934*100+'%;--h:'+size/1684*100+'%;--img:'+934/size*100+'% '+1684/size*100+'%;--pos:'+(x-size/2)/(934-size)*100+'% '+(y-size/2)/(1684-size)*100+'%';
  b.onclick=()=>openDoor(i+1);dayGrid.append(b);
 })}
-function home(){document.body.classList.remove('inside');clear();let d=worlds[w];$('tag').textContent=d[2];$('title').textContent=d[1];$('intro').textContent=d[3];try{progress=JSON.parse(localStorage.getItem('advent26-v1-'+w))||{}}catch{progress={}}$('saved').textContent=progress.done?'1 von 24 geöffnet':'';scene();grid();if($('test').checked||dateKey>=20261201)act(progress.done?'Erstes Türchen erneut spielen':'Erstes Türchen öffnen',()=>openDoor(1))}
+function home(){document.body.classList.remove('inside');showDailySaying();clear();let d=worlds[w];$('tag').textContent=d[2];$('title').textContent=d[1];$('intro').textContent=d[3];try{progress=JSON.parse(localStorage.getItem('advent26-v1-'+w))||{}}catch{progress={}}$('saved').textContent=progress.done?'1 von 24 geöffnet':'';scene();grid();if($('test').checked||dateKey>=20261201)act(progress.done?'Erstes Türchen erneut spielen':'Erstes Türchen öffnen',()=>openDoor(1))}
 function start(){clear();let d=worlds[w];panel(d[4],d[5]);if(w===4)act('Suche starten · 60 Sekunden',hunt);else for(let i=0;i<2;i++)act(d[6+i],()=>{choice=i;clear();panel(d[4],d[8+i]);if(w===3)code();else act(['Zum Spielertunnel','Den ersten Halt ausrufen','Zum Dorfbrunnen'][w],()=>finish(d[10+i]))});$('panel').scrollIntoView({block:'center'})}
 function finish(s){clear();progress={done:true,choice,ending:s};save();panel('Erste Seite im Winteralbum',s);grid();act('Zur Kalenderwelt',home)}
 function code(){let keys=choice?['Mitte','Links','Rechts']:['Rechts','Mitte','Links'];sequence=[];$('msg').textContent='Funkfolge merken: '+keys.join(' → ');act('Funkfolge eingeben',()=>{$('actions').replaceChildren();$('msg').textContent='Tippe die drei Sektoren in der richtigen Reihenfolge.';for(let k of ['Links','Mitte','Rechts'])act(k,()=>{if(k!==keys[sequence.length]){sequence=[];$('msg').textContent='Funkstörung. Noch einmal: '+keys.join(' → ');return}sequence.push(k);$('msg').textContent=sequence.join(' → ');if(sequence.length===3)finish(worlds[w][10+choice])})})}
