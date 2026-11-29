@@ -90,7 +90,7 @@ body:not(.inside) #forest{object-fit:contain!important;border-radius:0}
 #daily-bvb summary { cursor:pointer; font-weight:700; min-height:32px; }
 #daily-bvb h3 { margin-top:8px }
 #daily-bvb a { color:inherit; }
-</style><link rel="stylesheet" href="weihnachten.css"><main><header><b>✦ Adventsatelier</b><small>WINTER 2026</small><select id="world" aria-label="Kalender wählen"></select></header><article><small id="tag"></small><h1 id="title"></h1><p id="intro"></p><div id="frame"><div id="stage"><div id="scene"><canvas id="art" width="800" height="360" aria-label="Illustrierte Winterwelt"></canvas><img id="forest" src="waldlichtung-breit.svg" alt="Weihnachtliche Waldlichtung mit 24 nummerierten Christbaumkugeln und Waldtieren"><div class="fx" aria-hidden="true"><div class="aurora"></div><div class="meteor"></div></div></div><div class="grid" id="days"></div></div></div><button id="back">Zurück zum Kalender</button><div id="panel" tabindex="-1"></div><div id="actions"></div><p id="msg" role="status"></p><aside id="daily-saying" aria-labelledby="daily-saying-title" hidden><h2 id="daily-saying-title">Tagesspruch</h2></aside></article><div class="row"><h2>Dezember</h2></div><footer><button id="music">♫ Musik einschalten</button> <span id="saved"></span></footer><label class="calendar-test"><input type="checkbox" id="test"> Testmodus</label></main><script src="./tagesspruch.js"></script><script>
+</style><link rel="stylesheet" href="weihnachten.css"><main><header><b>✦ Adventsatelier</b><small>WINTER 2026</small><select id="world" aria-label="Kalender wählen"></select></header><article><small id="tag"></small><h1 id="title"></h1><p id="intro"></p><div id="frame"><div id="stage"><div id="scene"><canvas id="art" width="800" height="360" aria-label="Illustrierte Winterwelt"></canvas><img id="forest" src="waldlichtung-breit.svg" alt="Weihnachtliche Waldlichtung mit 24 nummerierten Christbaumkugeln und Waldtieren"><div class="fx" aria-hidden="true"><div class="aurora"></div><div class="meteor"></div></div></div><div class="grid" id="days"></div></div></div><button id="back">Zurück zum Kalender</button><div id="panel" tabindex="-1"></div><div id="actions"></div><p id="msg" role="status"></p><aside id="daily-saying" aria-labelledby="daily-saying-title" hidden><h2 id="daily-saying-title">Tagesspruch</h2></aside></article><div class="row"><h2>Dezember</h2></div><footer><button id="music">♫ Musik einschalten</button> <span id="saved"></span></footer><label class="calendar-test"><input type="checkbox" id="test"> Testmodus</label></main><script src="./tuerchen-advent.js"></script><script src="./tagesspruch.js"></script><script>
 const worlds=[
 null,
 null,
@@ -133,13 +133,13 @@ async function openDoor(number=1){
  await $('stage').animate(zoomFrames(button),{duration:2000,easing:'ease-in-out'}).finished;
  lid.cancel();button.classList.remove('revealing');
  }
- document.body.classList.add('inside');clear();panel(number+'. Dezember','');showDailySaying(number);$('panel').focus();
+ document.body.classList.add('inside');if(!$('test').checked && new Date()<new Date(2026,11,number)){clear();panel('Benimm dich','Dieses Türchen öffnet sich am '+number+'. Dezember.');santaWarning($('panel'));showDailySaying();window.scrollTo(0,0);return;}clear();panel(number+'. Dezember','');addChristmasStory(number);showDailySaying(number);$('panel').focus();
  }finally{opening=false}
 }
 $('back').onclick=async()=>{if(opening)return;opening=true;try{home();const b=dayGrid.children[day-1];if(motion())await $('stage').animate(zoomFrames(b).reverse(),{duration:2000,easing:'ease-in-out'}).finished;b.focus({preventScroll:true})}finally{opening=false}};
 function grid(){dayGrid.replaceChildren();[[428,376,49],[517,804,35],[595,273,24],[438,640,35],[233,653,29],[367,941,35],[295,781,37],[389,235,30],[519,510,39],[667,793,30],[547,662,36],[567,410,37],[601,927,37],[637,529,36],[594,802,30],[299,401,35],[480,944,46],[392,532,39],[647,649,28],[284,920,38],[504,267,30],[345,674,37],[657,395,29],[410,801,55]].forEach(([x,y,r],i)=>{
  const size=2*r,b=document.createElement('button'),leaf=document.createElement('span');
- leaf.className='leaf';b.append(leaf);b.setAttribute('aria-label','Kugel '+(i+1));b.disabled=!$('test').checked && new Date()<new Date(2026,11,i+1);
+ leaf.className='leaf';b.append(leaf);b.setAttribute('aria-label','Kugel '+(i+1));
  b.style.cssText='left:'+x/934*100+'%;top:'+y/1684*100+'%;--w:'+size/934*100+'%;--h:'+size/1684*100+'%;--img:'+934/size*100+'% '+1684/size*100+'%;--pos:'+(x-size/2)/(934-size)*100+'% '+(y-size/2)/(1684-size)*100+'%';
  b.onclick=()=>openDoor(i+1);dayGrid.append(b);
 })}
