@@ -297,5 +297,11 @@ function zeigeTierfakten(tag) {
   const fakt=document.createElement('figcaption'); fakt.textContent=text;
   karte.append(bild,fakt); gruppe.append(karte);
  }
- document.getElementById('panel').append(gruppe);
+ const fach=document.createElement('details');
+ fach.style.marginTop='12px';
+ const titel=document.createElement('summary');
+ titel.textContent='Tierfakten';
+ titel.style.cssText='cursor:pointer;font-weight:bold;padding:12px;background:#23523d;border-radius:12px;color:white';
+ fach.append(titel,gruppe);
+ document.getElementById('panel').append(fach);
 }
