@@ -90,7 +90,12 @@ body:not(.inside) #forest{object-fit:contain!important;border-radius:0}
 #daily-bvb summary { cursor:pointer; font-weight:700; min-height:32px; }
 #daily-bvb h3 { margin-top:8px }
 #daily-bvb a { color:inherit; }
-</style><link rel="stylesheet" href="weihnachten.css"><main><header><b>✦ Adventsatelier</b><small>WINTER 2026</small><select id="world" aria-label="Kalender wählen"></select></header><article><small id="tag"></small><h1 id="title"></h1><p id="intro"></p><div id="frame"><div id="stage"><div id="scene"><canvas id="art" width="800" height="360" aria-label="Illustrierte Winterwelt"></canvas><img id="forest" src="waldlichtung-breit.svg" alt="Weihnachtliche Waldlichtung mit 24 nummerierten Christbaumkugeln und Waldtieren"><div class="fx" aria-hidden="true"><div class="aurora"></div><div class="meteor"></div></div></div><div class="grid" id="days"></div></div></div><button id="back">Zurück zum Kalender</button><div id="panel" tabindex="-1"></div><div id="actions"></div><p id="msg" role="status"></p><aside id="daily-saying" aria-labelledby="daily-saying-title" hidden><h2 id="daily-saying-title">Tagesspruch</h2></aside></article><div class="row"><h2>Dezember</h2></div><footer><button id="music">♫ Musik einschalten</button> <span id="saved"></span></footer><label class="calendar-test"><input type="checkbox" id="test"> Testmodus</label></main><script src="./tuerchen-advent.js"></script><script src="./tagesspruch.js"></script><script>
+</style><link rel="stylesheet" href="weihnachten.css"><main><header><b>✦ Adventsatelier</b><small>WINTER 2026</small><select id="world" aria-label="Kalender wählen"></select></header><article><small id="tag"></small><h1 id="title"></h1><p id="intro"></p><div id="frame"><div id="stage"><div id="scene"><canvas id="art" width="800" height="360" aria-label="Illustrierte Winterwelt"></canvas><img id="forest" src="waldlichtung-breit.svg" alt="Weihnachtliche Waldlichtung mit 24 nummerierten Christbaumkugeln und Waldtieren"><div class="fx" aria-hidden="true"><div class="aurora"></div><div class="meteor"></div></div></div><div class="grid" id="days"></div></div></div><button id="back">Zurück zum Kalender</button><div id="panel" tabindex="-1"></div><div id="actions"></div><p id="msg" role="status"></p><aside id="daily-saying" aria-labelledby="daily-saying-title" hidden><h2 id="daily-saying-title">Tagesspruch</h2></aside></article><div class="row"><h2>Dezember</h2></div><footer><button id="music">♫ Musik einschalten</button> <span id="saved"></span></footer><label class="calendar-test"><input type="checkbox" id="test"> Testmodus</label></main><style>
+#panel .tierfakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:18px 0}
+#panel .tierfakten figure{margin:0;padding:16px 18px 20px;background:linear-gradient(white 55%,#fffaf0);border-radius:18px 22px 16px 20px;box-shadow:0 5px 18px #051d1926;color:#223e31}
+#panel .tierfakten img{display:block;width:100%;height:150px;object-fit:contain;margin:0 auto 12px}
+#panel .tierfakten figcaption{font:1.1rem/1.5 Georgia,serif;text-align:center;color:#213d31}
+</style><script src="./tierfakten.js"></script><script src="./tuerchen-advent.js"></script><script src="./tagesspruch.js"></script><script>
 const worlds=[
 null,
 null,
@@ -133,7 +138,7 @@ async function openDoor(number=1){
  await $('stage').animate(zoomFrames(button),{duration:2000,easing:'ease-in-out'}).finished;
  lid.cancel();button.classList.remove('revealing');
  }
- document.body.classList.add('inside');if(!$('test').checked && new Date()<new Date(2026,11,number)){clear();panel('Benimm dich','Dieses Türchen öffnet sich am '+number+'. Dezember.');santaWarning($('panel'));showDailySaying();window.scrollTo(0,0);return;}clear();panel(number+'. Dezember','');addChristmasStory(number);showDailySaying(number);$('panel').focus();
+ document.body.classList.add('inside');if(!$('test').checked && new Date()<new Date(2026,11,number)){clear();panel('Benimm dich','Dieses Türchen öffnet sich am '+number+'. Dezember.');santaWarning($('panel'));showDailySaying();window.scrollTo(0,0);return;}clear();panel(number+'. Dezember','');addChristmasStory(number);zeigeTierfakten(number);showDailySaying(number);$('panel').focus();
  }finally{opening=false}
 }
 $('back').onclick=async()=>{if(opening)return;opening=true;try{home();const b=dayGrid.children[day-1];if(motion())await $('stage').animate(zoomFrames(b).reverse(),{duration:2000,easing:'ease-in-out'}).finished;b.focus({preventScroll:true})}finally{opening=false}};
