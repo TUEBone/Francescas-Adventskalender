@@ -3,7 +3,7 @@ const adventChapters=[{"paragraphs": ["Schon seit Francesca denken konnte, verst
 function addChristmasStory(day) {
  const entry=adventChapters[day-1];
  const key='christmas-story-'+location.pathname;
- const trial=$('test').checked;
+ const trial=false;
  let choices=trial?trialStoryChoices:{};
  if(!trial)try{choices=JSON.parse(localStorage.getItem(key))||{}}catch{}
  const box=document.createElement('details'), label=document.createElement('summary');
