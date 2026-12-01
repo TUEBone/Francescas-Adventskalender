@@ -37,7 +37,13 @@ body:not(.inside) #stage{width:min(100vw,46.15385dvh)!important;height:auto!impo
 body:not(.inside) #frame{display:block;background:#132339}
 body:not(.inside) #frame::before{display:none}
 body:not(.inside) #stage{position:absolute!important;top:50%;left:50%;translate:-50% -50%;width:min(100vw,55.46319dvh)!important;aspect-ratio:934/1684}
-@media (orientation:portrait) and (max-width:700px){body:not(.inside) #stage{width:max(100vw,55.46319dvh)!important}}
+@media (orientation:portrait) and (max-width:700px) {
+  body:not(.inside) #stage {
+    top:0;
+    translate:-50% 0;
+    width:max(100vw,55.46319dvh)!important;
+  }
+}
 body:not(.inside) #forest{object-fit:contain!important;border-radius:0}
 
 @keyframes francescaSnow {
