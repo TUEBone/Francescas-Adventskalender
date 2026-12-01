@@ -213,4 +213,9 @@ radial-gradient(circle,#fffbd4 1px,#ffc96d 1.6px,transparent 3.6px) right center
  window.addEventListener('pagehide',()=>recording.pause());
 })();
 </script>
-</html>
+<style>
+body.inside main > header,
+body.inside main > article > :is(#tag,#title,#intro,#frame),
+body.inside main > .row,
+body.inside main > footer {display:none!important}
+</style></html>
