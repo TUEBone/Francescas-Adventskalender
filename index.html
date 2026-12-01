@@ -196,8 +196,41 @@ radial-gradient(circle,#fffbd4 1px,#ffc96d 1.6px,transparent 3.6px) right center
 
 })();
 </script>
-<style>#chor-toggle{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:50;padding:8px 12px;border:1px solid #d5b77a;border-radius:20px;background:#172a2bef;color:#fff4db;font:500 14px/1.4 system-ui;cursor:pointer}</style>
-<button type="button" id="chor-toggle" aria-pressed="false">♫ Musik einschalten</button>
+<style>#chor-toggle{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:50;padding:8px 12px;border:1px solid #d5b77a;border-radius:20px;background:#172a2bef;color:#fff4db;font:500 14px/1.4 system-ui;cursor:pointer}
+@media (max-width:700px) {
+  body:not(.inside) #chor-toggle {
+    top:max(4px,env(safe-area-inset-top));
+    right:max(4px,env(safe-area-inset-right));
+    bottom:auto;
+    width:44px;
+    height:44px;
+    padding:0;
+    border:0;
+    background:transparent;
+    color:transparent;
+    font-size:0;
+    display:grid;
+    place-items:center;
+  }
+  body:not(.inside) #chor-toggle::before {
+    content:"♫";
+    display:grid;
+    place-items:center;
+    width:28px;
+    height:28px;
+    border:1px solid #d5b77a;
+    border-radius:50%;
+    background:#172a2bef;
+    color:#fff4db;
+    font:600 16px/1 system-ui;
+  }
+  body:not(.inside) #chor-toggle[aria-pressed="true"]::before {
+    background:#fff0c1;
+    color:#172a2b;
+  }
+}
+</style>
+<button type="button" id="chor-toggle" aria-label="Musik" aria-pressed="false">♫ Musik einschalten</button>
 <script>
 (()=>{
  const button=document.getElementById('chor-toggle');
